@@ -1,0 +1,307 @@
+# Language: en (English) or zh (Chinese)
+language: zh
+
+# Maximum distance to bind a pet (in blocks)
+max-bind-distance: 10
+
+# Whether pets should teleport with their owners
+teleport-with-owner: true
+
+# Whether pets should be protected from all damage (not just owner)
+protect-from-all-damage: false
+
+# Whether pets should be removed when the owner quits
+remove-on-quit: false
+
+# Permissions and Restrictions
+permissions:
+  # Maximum number of pets a player can have (0 = unlimited)
+  max-pets-per-player: 0
+  
+  # Which pet commands are allowed for normal players (not op)
+  allowed-commands:
+    bind: true
+    list: true
+    portal: true
+    rename: true
+    team: true
+    behavior: true
+    effect: true
+    attribute: true
+    unbind: true
+    respawn: true
+  
+  # Which modes/features are allowed for normal players
+  allowed-features:
+    truck: true
+    rideable: true
+    invincible: true
+    seckill: true
+    public-pets: true
+    team-system: true
+  
+  # Blocked entity types (players cannot bind these)
+  blocked-entity-types: []
+  
+  # Maximum damage for TRUCK mode (0 = unlimited)
+  max-truck-damage: 0
+
+# Messages
+messages:
+  en:
+    prefix: "&a[PetManager] &r"
+    plugin_name: "Drwei's PetManager"
+    plugin_description: "A plugin for binding mobs as pets with custom names and colors"
+    player_only: "This command can only be used by players!"
+    no_permission: "You don't have permission to use this command!"
+    public: "Public"
+    private: "Private"
+    
+    # Help messages
+    help_bind: "Bind nearest mob as pet"
+    help_list: "List your pets"
+    help_portal: "Teleport your pet to you"
+    help_rename: "Rename your pet"
+    help_team: "Manage pet teams"
+    help_behavior: "Set pet behavior"
+    help_effect: "Apply potion effects to pet"
+    help_attribute: "Modify pet attributes"
+    help_unbind: "Release your pet"
+    help_respawn: "Respawn dead pet"
+    help_op: "Admin commands"
+    help_version: "Show plugin version"
+    
+    # Usage messages
+    usage_bind: "Usage: /pet bind <type> <distance> <name> [public] [color]"
+    usage_rename: "Usage: /pet rename <index> <name> [color]"
+    usage_team: "Usage: /pet team <create|join|leave|info|addpet> [team] [pet_index]"
+    usage_team_create: "Usage: /pet team create <team_name>"
+    usage_team_join: "Usage: /pet team join <team_name>"
+    usage_team_addpet: "Usage: /pet team addpet <team_name> <pet_index>"
+    usage_op: "Usage: /pet op <list|remove> [player]"
+    usage_op_remove: "Usage: /pet op remove <player>"
+    usage_behavior: "Usage: /pet behavior <index> <follow|stay|attack|guard|wander>"
+    usage_effect: "Usage: /pet effect <index> <effect|invincible> [duration] [amplifier]"
+    usage_attribute: "Usage: /pet attribute <index> [attribute] [value|invincible]"
+    usage_attribute_value: "Usage: /pet attribute <index> <attribute> <value>"
+    
+    # Error messages
+    invalid_distance: "Invalid distance. Please provide a positive number."
+    invalid_name: "Invalid name. Please provide a name."
+    invalid_index: "Invalid index. Please provide a valid number."
+    invalid_pet_index: "Invalid pet index. Use /pet list to see your pets."
+    already_have_pet: "You already have a pet! Use /pet unbind to release it first."
+    bind_failed: "Failed to bind a pet. Make sure there's a living entity within {distance} blocks of you."
+    no_pet: "You don't have any pets."
+    no_pet_portal: "You don't have a pet to teleport!"
+    no_pet_rename: "You don't have a pet to rename!"
+    no_pet_behavior: "You don't have a pet!"
+    no_pet_unbind: "You don't have a pet to release!"
+    player_not_found: "Player not found!"
+    team_exists: "Team already exists!"
+    team_not_found: "Team not found!"
+    not_in_team: "You are not in a team!"
+    invalid_team_action: "Invalid team action. Use: create, join, leave, info, or addpet"
+    invalid_op_action: "Invalid op action. Use: list or remove"
+    invalid_behavior: "Invalid behavior. Use: follow, stay, attack, guard, or wander"
+    invalid_effect_type: "Invalid effect type!"
+    invalid_attribute: "Invalid attribute!"
+    invalid_attribute_value: "Invalid value!"
+    pet_no_attribute: "This pet does not have this attribute!"
+    pet_dead: "This pet is dead! Use /pet respawn to revive it."
+    pet_different_world: "Pet is in a different world! Teleporting..."
+    teleport_failed: "Failed to teleport pet! Pet might be in an unloaded chunk."
+    respawn_failed: "Failed to respawn pet!"
+    
+    # Success messages
+    bind_success: "Successfully bound {type} as your pet! Name: {name}"
+    bind_status: "Status: {status}"
+    bind_index: "Pet index: {index}"
+    portal_success: "Pet {index} has been teleported to you!"
+    rename_success: "Pet {index} has been renamed to: {name}"
+    team_created: "Team {team} has been created!"
+    team_joined: "You have joined team {team}!"
+    team_left: "You have left team {team}!"
+    pet_added_to_team: "Pet {index} has been added to team {team}!"
+    removed_pet: "Removed {player}'s pet!"
+    removed_all_pets: "Removed all {count} pets from {player}!"
+    player_no_pet: "{player} doesn't have any pets!"
+    behavior_set: "Pet {index}'s behavior has been set to: {behavior}"
+    unbind_success_index: "Pet {index} has been released!"
+    unbind_all_success: "All {count} pets have been released!"
+    invincible_applied: "Applied invincible buffs to pet {index}!"
+    effect_applied: "Applied {effect} to pet {index}!"
+    attribute_set: "Set {attribute} to {value} for pet {index}!"
+    invincible_status: "Pet {index} invincible status: {status}"
+    truck_status: "Pet {index} TRUCK mode: {status}"
+    truck_min_speed: "  Min Speed: {value} (damage threshold)"
+    truck_seckill_mode: "  SECKILL MODE: ALWAYS 255 DAMAGE!"
+    truck_damage_formula: "  Damage formula: (speed - 2) * (255/20), max 255 at 22 blocks/sec"
+    rideable_status: "Pet {index} RIDEABLE mode: {status}"
+    rideable_instruction: "  Right-click the pet to ride it"
+    rideable_controls: "  Use WASD to move, Space to jump/fly up, Shift to fly down"
+    
+    # Info messages
+    your_pet: "Your pet:"
+    your_pets: "Your pets ({count}):"
+    pet_name: "Name"
+    pet_type: "Type"
+    pet_health: "Health"
+    pet_status: "Status"
+    pet_behavior: "Behavior"
+    team_info: "Team Info:"
+    team_name: "Name"
+    team_owner: "Owner"
+    team_members: "Members"
+    team_pets: "Pets"
+    all_pets: "All pets:"
+    owned_by: "owned by"
+    owner: "Owner"
+    team_shared: "Team Shared"
+    cannot_damage_pet: "You cannot damage your own pet!"
+    cannot_damage_team_pet: "You cannot damage your team's pet!"
+    cannot_manage_pet: "You cannot manage this pet!"
+    pet_died: "Your pet has died!"
+    pet_attributes_header: "=== Pet {index} Attributes ==="
+    attribute_modified: " (modified)"
+    attribute_default: " (default)"
+    invincible_enabled: "YES"
+    invincible_disabled: "NO"
+    truck_enabled: "YES"
+    truck_disabled: "NO"
+    rideable_enabled: "YES"
+    rideable_disabled: "NO"
+    seckill_damage: "ALWAYS 255 DAMAGE!"
+    
+    # Coming soon
+    respawn_coming_soon: "Respawn feature is coming soon!"
+    respawn_success: "Successfully respawned {type} as your pet! Name: {name}"
+    
+  zh:
+    prefix: "&a[Drwei的宠物管理器] &r"
+    plugin_name: "Drwei的宠物管理器"
+    plugin_description: "一个用于绑定生物作为宠物的插件，支持自定义名称和颜色"
+    player_only: "此命令只能由玩家使用！"
+    no_permission: "你没有权限使用此命令！"
+    public: "公用"
+    private: "私有"
+    
+    # Help messages
+    help_bind: "绑定最近的生物作为宠物"
+    help_list: "列出你的宠物"
+    help_portal: "将宠物传送到你身边"
+    help_rename: "重命名你的宠物"
+    help_team: "管理宠物团队"
+    help_behavior: "设置宠物行为"
+    help_effect: "为宠物应用药水效果"
+    help_attribute: "修改宠物属性"
+    help_unbind: "释放你的宠物"
+    help_respawn: "复活死亡的宠物"
+    help_op: "管理员命令"
+    help_version: "显示插件版本"
+    
+    # Usage messages
+    usage_bind: "用法: /pet bind <类型> <距离> <名字> [公用] [颜色]"
+    usage_rename: "用法: /pet rename <索引> <名字> [颜色]"
+    usage_team: "用法: /pet team <create|join|leave|info|addpet> [团队] [宠物索引]"
+    usage_team_create: "用法: /pet team create <团队名称>"
+    usage_team_join: "用法: /pet team join <团队名称>"
+    usage_team_addpet: "用法: /pet team addpet <团队名称> <宠物索引>"
+    usage_op: "用法: /pet op <list|remove> [玩家]"
+    usage_op_remove: "用法: /pet op remove <玩家>"
+    usage_behavior: "用法: /pet behavior <索引> <follow|stay|attack|guard|wander>"
+    usage_effect: "用法: /pet effect <索引> <效果|invincible> [持续时间] [等级]"
+    usage_attribute: "用法: /pet attribute <索引> [属性] [值|invincible]"
+    usage_attribute_value: "用法: /pet attribute <索引> <属性> <值>"
+    
+    # Error messages
+    invalid_distance: "无效的距离。请提供一个正数。"
+    invalid_name: "无效的名字。请提供一个名字。"
+    invalid_index: "无效的索引。请提供一个有效的数字。"
+    invalid_pet_index: "无效的宠物索引。使用 /pet list 查看你的宠物。"
+    already_have_pet: "你已经有一只宠物了！使用 /pet unbind 先释放它。"
+    bind_failed: "绑定宠物失败。确保 {distance} 方块内有活体生物。"
+    no_pet: "你没有任何宠物。"
+    no_pet_portal: "你没有宠物可以传送！"
+    no_pet_rename: "你没有宠物可以重命名！"
+    no_pet_behavior: "你没有宠物！"
+    no_pet_unbind: "你没有宠物可以释放！"
+    player_not_found: "玩家未找到！"
+    team_exists: "团队已存在！"
+    team_not_found: "团队未找到！"
+    not_in_team: "你不在任何团队中！"
+    invalid_team_action: "无效的团队动作。使用: create, join, leave, info, 或 addpet"
+    invalid_op_action: "无效的管理员动作。使用: list 或 remove"
+    invalid_behavior: "无效的行为。使用: follow, stay, attack, guard, 或 wander"
+    invalid_effect_type: "无效的效果类型！"
+    invalid_attribute: "无效的属性！"
+    invalid_attribute_value: "无效的值！"
+    pet_no_attribute: "这只宠物没有此属性！"
+    pet_dead: "这只宠物已死亡！使用 /pet respawn 复活它。"
+    pet_different_world: "宠物在不同世界！正在传送..."
+    teleport_failed: "传送宠物失败！宠物可能在未加载的区块中。"
+    respawn_failed: "复活宠物失败！"
+    
+    # Success messages
+    bind_success: "成功绑定 {type} 作为你的宠物！名字: {name}"
+    bind_status: "状态: {status}"
+    bind_index: "宠物索引: {index}"
+    portal_success: "宠物 {index} 已传送到你身边！"
+    rename_success: "宠物 {index} 已重命名为: {name}"
+    team_created: "团队 {team} 已创建！"
+    team_joined: "你已加入团队 {team}！"
+    team_left: "你已离开团队 {team}！"
+    pet_added_to_team: "宠物 {index} 已添加到团队 {team}！"
+    removed_pet: "已移除 {player} 的宠物！"
+    removed_all_pets: "已移除 {player} 的所有 {count} 只宠物！"
+    player_no_pet: "{player} 没有宠物！"
+    behavior_set: "宠物 {index} 的行为已设置为: {behavior}"
+    unbind_success_index: "宠物 {index} 已释放！"
+    unbind_all_success: "所有 {count} 只宠物已释放！"
+    invincible_applied: "已为宠物 {index} 应用无敌增益！"
+    effect_applied: "已为宠物 {index} 应用 {effect}！"
+    attribute_set: "已将 {attribute} 设置为 {value}，宠物 {index}！"
+    invincible_status: "宠物 {index} 无敌状态: {status}"
+    truck_status: "宠物 {index} TRUCK 模式: {status}"
+    truck_min_speed: "  最小速度: {value} (伤害阈值)"
+    truck_seckill_mode: "  秒杀模式: 始终 255 伤害！"
+    truck_damage_formula: "  伤害公式: (速度 - 2) * (255/20)，最高 255 于 22 格/秒"
+    rideable_status: "宠物 {index} 可骑乘模式: {status}"
+    rideable_instruction: "  右键点击宠物来骑乘"
+    rideable_controls: "  使用 WASD 移动，空格跳跃/上升，Shift 下降"
+    
+    # Info messages
+    your_pet: "你的宠物:"
+    your_pets: "你的宠物 ({count} 只):"
+    pet_name: "名字"
+    pet_type: "类型"
+    pet_health: "生命值"
+    pet_status: "状态"
+    pet_behavior: "行为"
+    team_info: "团队信息:"
+    team_name: "名称"
+    team_owner: "所有者"
+    team_members: "成员"
+    team_pets: "宠物"
+    all_pets: "所有宠物:"
+    owned_by: "属于"
+    owner: "主人"
+    team_shared: "团队共享"
+    cannot_damage_pet: "你不能伤害自己的宠物！"
+    cannot_damage_team_pet: "你不能伤害团队的宠物！"
+    cannot_manage_pet: "你不能管理这只宠物！"
+    pet_died: "你的宠物已死亡！"
+    pet_attributes_header: "=== 宠物 {index} 属性 ==="
+    attribute_modified: " (已修改)"
+    attribute_default: " (默认)"
+    invincible_enabled: "是"
+    invincible_disabled: "否"
+    truck_enabled: "是"
+    truck_disabled: "否"
+    rideable_enabled: "是"
+    rideable_disabled: "否"
+    seckill_damage: "始终 255 伤害！"
+    
+    # Coming soon
+    respawn_coming_soon: "重生功能即将推出！"
+    respawn_success: "成功复活 {type} 作为你的宠物！名字: {name}"

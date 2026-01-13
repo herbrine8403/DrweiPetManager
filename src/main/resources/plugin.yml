@@ -1,0 +1,50 @@
+name: DrweiPetManager
+version: Beta0.1.0
+main: com.petbinder.PetBinder
+api-version: 1.21
+author: Drwei
+description: Drwei's PetManager - A plugin for binding mobs as pets with custom names and colors
+
+commands:
+  pet:
+    description: Main pet command
+    usage: /pet <subcommand> [args]
+    permission: petbinder.use
+
+permissions:
+  petbinder.use:
+    description: Allows using /pet command
+    default: true
+  petbinder.bind:
+    description: Allows binding pets
+    default: true
+  petbinder.list:
+    description: Allows listing pets
+    default: true
+  petbinder.portal:
+    description: Allows teleporting pets
+    default: true
+  petbinder.rename:
+    description: Allows renaming pets
+    default: true
+  petbinder.team:
+    description: Allows managing pet teams
+    default: true
+  petbinder.respawn:
+    description: Allows respawning pets
+    default: true
+  petbinder.behavior:
+    description: Allows setting pet behavior
+    default: true
+  petbinder.effect:
+    description: Allows adding potion effects to pets
+    default: true
+  petbinder.attribute:
+    description: Allows modifying pet attributes
+    default: true
+  petbinder.unbind:
+    description: Allows releasing pets
+    default: true
+  petbinder.op:
+    description: Allows using admin commands
+    default: op
